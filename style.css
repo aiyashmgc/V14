@@ -1,0 +1,223 @@
+/* ===== Modern Gypsum Ceiling Projects — Dark Green/Blue Theme ===== */
+:root{
+  --primary:#0ea5a5;           /* teal accent */
+  --primary-700:#0b7f7f;
+  --secondary:#1b3a6b;         /* deep blue button */
+  --bg:#091423;                /* page bg */
+  --bg-2:#0c1a2e;
+  --card:#0f223b;              /* panels */
+  --text:#e6edf5;
+  --muted:#9fb3c8;
+  --border:#1c3556;
+  --danger:#e53935;
+  --warn:#f59e0b;
+
+  --team-gypsum:#14b8a6;       /* teal */
+  --team-paint:#22c55e;        /* green */
+  --team-ac:#60a5fa;
+  --team-wiring:#a78bfa;
+  --team-plumbing:#f59e0b;
+  --team-other:#94a3b8;
+
+  --label-width:210px;
+  --day-width:40px;        /* gantt scale */
+  --initial-days:25;       /* desktop default */
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, Noto Sans, Apple Color Emoji, Segoe UI Emoji;
+  background: radial-gradient(1200px 800px at 20% -10%, #0f2746 0%, var(--bg) 55%),
+              linear-gradient(160deg, var(--bg-2) 0%, var(--bg) 100%);
+  color:var(--text);
+  min-height:100vh;
+  display:flex; flex-direction:column;
+}
+
+/* header */
+.app-header{
+  background:linear-gradient(180deg,#0f2746,#0b1e36);
+  color:#fff;
+  padding:16px 20px;
+  display:flex; align-items:center; justify-content:space-between;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);
+  border-bottom:1px solid #102946;
+}
+.app-header h1{margin:0;font-size:1.2rem;letter-spacing:.2px}
+.header-actions{display:flex; gap:10px; align-items:center}
+
+.container{width:min(1200px, 94vw); margin:18px auto; flex:1;}
+
+/* footer */
+.app-footer{padding:14px 20px; color:var(--muted); text-align:center}
+
+/* buttons & inputs */
+.btn{border:none; border-radius:10px; padding:10px 14px; font-weight:700; cursor:pointer}
+.btn-primary{background:var(--primary); color:#06121f}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-secondary{background:var(--secondary); color:#eaf2ff}
+.btn-secondary:hover{filter:brightness(1.05)}
+.btn-danger{background:var(--danger); color:#fff}
+.btn-danger:hover{filter:brightness(.92)}
+.input, select{padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:.95rem; background:#09203a; color:var(--text)}
+
+/* layout helpers */
+.row{display:flex}
+.wrap{flex-wrap:wrap}
+.align-center{align-items:center}
+.gap-sm{gap:10px}
+.m-t{margin-top:14px}
+
+/* card */
+.card{background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+/* tabs */
+.tab{flex:1; background:#0c2a4b; border-radius:10px; padding:10px; font-weight:700; border:1px solid #103a65; color:#cfe6ff}
+.tab.active{background:var(--primary); color:#0a1b2e}
+
+/* legend */
+.legend-list{list-style:none; margin:0; padding:0; max-height:320px; overflow:auto}
+.legend-list li{display:flex; align-items:center; gap:10px; margin:8px 0}
+.legend-list input[type=color]{width:32px;height:32px;border:none;background:transparent}
+.legend-list input[type=text]{flex:1; padding:8px 10px; border:1px solid var(--border); border-radius:8px; background:#071a30; color:var(--text)}
+
+/* areas */
+.area{margin:12px 0; padding:12px; background:#0b1f38; border:1px dashed var(--border); border-radius:10px}
+.area-header{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.area-name{font-size:1.1rem; font-weight:700; border:none; border-bottom:2px solid var(--primary); background:transparent; width:70%; color:var(--text)}
+.area-name:focus{outline:none; border-color:var(--primary-700)}
+.task-list{width:100%; border-collapse:collapse; margin-top:8px; color:#cde1ff}
+.task-list thead tr{background:#0a1d33; color:#cde1ff}
+.task-list th, .task-list td{border:1px solid var(--border); padding:8px}
+.task-list td input[type=text], .task-list td select, .task-list td input[type=date]{width:100%}
+.delete-task{padding:6px 10px; border-radius:8px}
+
+/* ===== GRID-ALIGNED GANTT ===== */
+.gantt-section-title{margin:0 0 10px; font-size:1.05rem; color:#d5ebff}
+
+.gantt-viewport{
+  width: calc(var(--label-width) + (var(--day-width) * var(--initial-days)));
+  overflow-x:auto;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:#071a30;
+}
+
+/* total grid that scrolls horizontally */
+.gantt-grid{
+  display:grid;
+  grid-template-columns: var(--label-width) repeat(var(--total-days), var(--day-width));
+}
+
+/* Sticky top header rows */
+.gantt-months, .gantt-days{
+  position: sticky;
+  top: 0;
+  z-index: 4;
+}
+.gantt-days{ top: 34px; z-index: 5; }
+
+.gantt-months .month-cell{
+  text-align:center;
+  font-weight:800;
+  color:#b4d9ff;
+  background:#0a2a4b;
+  border-bottom:1px solid #0d3c69;
+  padding:6px 0;
+}
+.gantt-days .day-cell{
+  text-align:center;
+  border-bottom:1px solid #0d3c69;
+  border-right:1px dashed #194a79;
+  padding:6px 0;
+  font-weight:700;
+  color:#c7e6ff;
+  background:#0b274a;
+}
+/* left label cell */
+.label-cell{
+  position: sticky;
+  left: 0;
+  background:linear-gradient(180deg,#0b2444,#091b35);
+  z-index: 6;
+  border-right:1px solid var(--border);
+  padding:6px 10px;
+  font-weight:800;
+  color:#eaf6ff;
+}
+
+/* team rows */
+.gantt-row{
+  display:grid;
+  grid-template-columns: var(--label-width) repeat(var(--total-days), var(--day-width));
+  min-height:46px;
+  border-top:1px solid #0c2e52;
+  background:linear-gradient(180deg,#08203c,#091b34);
+}
+.gantt-row .label-cell{
+  align-self:stretch;
+  display:flex; align-items:center;
+}
+
+/* day area */
+.day-canvas{
+  grid-column: 2 / -1;
+  position: relative;
+  display:flex;
+}
+.day-canvas .day-bg{
+  width: var(--day-width);
+  height: 40px;
+  border-right:1px dashed #16436e;
+  display:flex;
+  align-items:stretch;
+  justify-content:stretch;
+  padding:2px 0;
+}
+.day-canvas .day-bg.has-split{ gap:2px; }
+.day-canvas .day-bg .chip{
+  flex:1;
+  border-radius:5px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.25), 0 1px 2px rgba(0,0,0,.35);
+  filter: saturate(1.25) brightness(1.05);
+}
+
+/* labels spanning multiple days */
+.task-label{
+  position:absolute;
+  top:8px;
+  height:24px;
+  line-height:24px;
+  padding:0 8px;
+  border-radius:12px;
+  font-weight:800;
+  font-size:12px;
+  color:#06121f;
+  background: rgba(186, 230, 253, 0.9);
+  white-space:nowrap;
+  pointer-events:none;
+  mix-blend-mode:screen;
+}
+
+/* dashboard timeline */
+.team-calendar{margin:14px 0}
+.team-calendar h2{margin:6px 4px 10px; color:#cfe6ff}
+.timeline-viewport{ width: calc(var(--label-width) + (var(--day-width) * var(--initial-days))); overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:#071a30;}
+.timeline-grid{ display:grid; grid-template-columns: var(--label-width) repeat(var(--total-days), var(--day-width)); }
+.timeline-months{ position:sticky; top:0; z-index:4 }
+.timeline-days{ position:sticky; top:34px; z-index:5 }
+.timeline-row{ display:grid; grid-template-columns: var(--label-width) repeat(var(--total-days), var(--day-width)); min-height:46px; background:linear-gradient(180deg,#08203c,#091b34); border-top:1px solid #0c2e52}
+.timeline-row .label-cell{ display:flex; align-items:center }
+
+/* utilities */
+.hidden{display:none !important}
+.label-strong{font-weight:700}
+
+@media (max-width: 840px){
+  :root{ --day-width:34px; --initial-days:7; --label-width:180px; }
+}
+@media (max-width: 480px){
+  .header-actions{flex-wrap:wrap}
+  :root{ --day-width:30px; --label-width:160px; }
+}
